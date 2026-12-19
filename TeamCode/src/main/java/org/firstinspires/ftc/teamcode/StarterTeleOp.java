@@ -182,8 +182,12 @@ public class StarterTeleOp extends OpMode {
     void intake(){
         if (gamepad1.right_bumper){
             intake.setPower(1);
-            leftIntakeServo.setPower(-1);//TODO: Debug Left Intake Servo, spins in wrong direction, and spins inconsistently
+            leftIntakeServo.setPower(-1);
             rightIntakeServo.setPower(-1);
+        } else if (gamepad1.left_bumper) {
+            intake.setPower(-1);
+            leftIntakeServo.setPower(1);
+            rightIntakeServo.setPower(1);
         } else {
             intake.setPower(0);
             leftIntakeServo.setPower(0);
