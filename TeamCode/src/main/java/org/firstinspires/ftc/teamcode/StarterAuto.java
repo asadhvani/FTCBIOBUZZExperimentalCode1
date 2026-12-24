@@ -219,7 +219,7 @@ public class StarterAuto extends OpMode
          * servos work to pull elements into the intake.
          */
         rightIntakeServo.setDirection(DcMotorSimple.Direction.REVERSE);
-        windmillServo.setDirection(DcMotorSimple.Direction.REVERSE);
+        windmillServo.setDirection(DcMotorSimple.Direction.FORWARD);
 
         // Tell the driver that initialization is complete.
         telemetry.addData("Status", "Initialized");
@@ -264,7 +264,7 @@ public class StarterAuto extends OpMode
                 }
                 break;
             case DRIVE:
-                if(drive(DRIVE_SPEED, -120, DistanceUnit.MM, 2)){
+                if(drive(DRIVE_SPEED, 120, DistanceUnit.MM, 2)){
                     autonomousState = AutonomousState.COMPLETE;
                 }
                 break;
